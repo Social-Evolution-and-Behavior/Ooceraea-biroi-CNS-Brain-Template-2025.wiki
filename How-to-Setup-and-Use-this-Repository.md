@@ -1,4 +1,4 @@
-# Protocol for generating the template
+# Protocol for generating a template from cleaned confocal stacks
 
 ## 1. Install ANTs Software for image registration
 
@@ -114,7 +114,7 @@ The bash script for running the registration is in the `group_registration` fold
 
 Once the registration is complete, the final results will be in the 'results/obiroi_brain_YYYYMMDD_HHMM' folder, all intermediate information will be inside the 'affine' and  'syn' subfolders. The final template will be in the 'results/obiroi_brain_YYYYMMDD_HHMM/complete_template.nrrd' file. Note that this template will be in the same orientation and resolution as the input images. To generate videos or a higher resolution template, please see the next section.
 
-## Generate a different resolution template from a generated template
+# Generate a different resolution template from a generated template
 
 To generate a different resolution template from a generated template, you can use the `template_resample.py` script. To run the script, navigate to the `ant_template_builder` folder and run the following command:
 
@@ -128,7 +128,3 @@ By default, the script will look for the latest obiroi_brain_YYYYMMDD_HHMM folde
 poetry run python scripts/template_resample.py --help
 
 ```
-
-## (Optional) Generate a video of the final template
-
-The best way to generate a video of the final template is to use [Fiji](https://imagej.net/Fiji/Downloads). Open the final template in Fiji and then go to Save As > Save as AVI or Save as Animated GIF.
