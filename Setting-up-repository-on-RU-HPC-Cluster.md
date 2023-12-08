@@ -1,11 +1,10 @@
+# Initial Setup Guidelines
 
-# Setup on RU HPC Cluster
-
-## 1. Get an account on the HPC cluster
+## Get an account on the HPC cluster
 
 Contact the [HPC team](https://hpc.rockefeller.edu/contact) to get an account on the HPC cluster. They will give you the instructions to connect to the cluster via ssh.
 
-## 2. Access the HPC cluster via ssh and setup Spack, ANTs and Conda
+## Access the HPC cluster via ssh and setup Spack, ANTs and Conda
 
 Once you have an account on the HPC cluster, you can access the cluster via ssh. You can use the following command to access the cluster:
 
@@ -55,7 +54,7 @@ curl -sSL https://install.python-poetry.org | python3 -
 
 Newer instructions for installing poetry can be found [here](https://python-poetry.org/docs/#installation).
 
-## 3. Setup the Pipeline
+## Setup the Pipeline
 
 Follow the instructions from step 2 in the previous section to complete the setup. It is preferred to setup the repository in the scratch folder on the HPC cluster for the lab. For the Kronauer lab, the scratch folder is located at `/rugpfs/fs0/kron_lab/scratch/<username>`.
 
@@ -83,7 +82,7 @@ Go inside the `ant_template_builder` folder and run the following command to bui
 poetry install
 ```
 
-## 4. Run the template generation pipeline
+## Run the template generation pipeline
 
 At this point, you should have the ANTs software installed and the environment setup. You can now run the template generation pipeline as described in the previous section. The only difference is that you will have to requisition a node on the HPC cluster to run the registration. 
 
@@ -91,9 +90,9 @@ RECOMMENDED PARTITIONS ON RU HPC CLUSTER(AS OF DEC 2023):
 1. bigmem (for running the template generation pipeline with a massive dataset with maximum parallelization)
 2. hpc_a10 (for running the template generation pipeline with a small dataset with maximum parallelization or a medium dataset with moderate parallelization (recommended for most cases))
 
-### TIPS for running the python scripts on the HPC cluster
+# TIPS for running the python scripts on the HPC cluster
 
-#### Copying data to and from the HPC cluster
+## Copying data to and from the HPC cluster
 
 Copy data from your local computer to the HPC cluster using `scp` or `rsync`. For example, to copy the data from your local computer to the HPC cluster, run the following command:
 
@@ -108,7 +107,7 @@ rsync -avz <username>@login04-hpc.rockefeller.edu:/rugpfs/fs0/kron_lab/scratch/<
 ```
 In most cases you will either need to copy the cleaned data to the HPC cluster or copy the final template from the HPC cluster to your local computer.
 
-#### Running the python scripts on the HPC cluster
+## Running the python scripts on the HPC cluster
 
 Use `screen` to run the python scripts on the HPC cluster using interactive mode. This will allow you to run the scripts in the background and disconnect from the HPC cluster without interrupting the scripts. First connect to the HPC cluster using ssh and then run the following command:
 
@@ -131,8 +130,9 @@ srun -p <hpc_a10 or bigmem> --time=<however long you need in DD-HH:MM:SS format>
 Once you are on the node, navigate to the scratch folder and start the python scripts of your choice as described in the previous section. Once the scripts are running, you can disconnect from the HPC cluster by pressing `Ctrl + A + D`. To reconnect to the screen, run the following command:
 
 ```
-screen -r <screen_name>
+screen -r <PID>.<screen_name>
 ```
 
-Regularly check the status of the scripts by reconnecting to the screen and checking the status of the scripts. Once the scripts are complete, you can exit the screen by pressing `Ctrl + D`.
+Please check the status of the scripts by reconnecting to the screen and checking the status of the scripts. Once the scripts are complete, you can exit the screen by pressing `Ctrl + D`.
+
 
