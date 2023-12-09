@@ -27,3 +27,54 @@ The new files will have `_mirror` appended to the file name. For example, if the
 9. The last step is to reopen the files in Fiji and to note the type of the brain by looking at the medial lobe of the mushroom body. Take a look at the section titled "Determining the Asymmetry of the Brain" for more details. Keep track of the filename and the egocentric leaning in a .csv file under `Clean Name` and `Egocentric Leaning` and save them as whole_brain_metadata.csv at the root of this repository.
 
 # For Segmentation
+
+
+For Segmentation, first follow the same steps for cleaning the data as for template construction except the last step which is not needed. Further, don't save the files in the cleaned data folder; create a new folder to keep all the data, lets call it the "segmentation_folder" and place the cleaned data under a subfolder called "cleaned_data"
+
+1. Resample the brains using the resample.py script. Determine a reasonable isometric resolution to segment at since unnecessarily higher resolutions can lead to instability for manual segmentation using Amira. A good target resolution is 0.8x0.8x0.8 um (i.e., the template resolution). Navigate to the `ant_template_builder` folder and run the following command:
+
+```
+poetry run python scripts/resample.py -i /path/to/segmentation_folder/cleaned_data -o /path/to/segmentation_folder/ -v 0.8x0.8x0.8
+```
+
+2. Open the image in Amira and setup the following textures:
+
+FOR TEMPLATE EVALUATION:
+
+| Texture Name | Texture Value | How to setup     |
+| ------------ | ------------- | ---------------- |
+| Outside      | 0             | Default          |
+| Inside Brain | 1             | Lindsey's Recipe |
+| AL (Left)    | 2             | Manual           |
+| AL (Right)   | 3             | Manual           |
+| MB (Left)    | 4             | Manual           |
+| MB (Right)   | 5             | Manual           |
+| Central Body | 6             | Manual           |
+
+FOR TEMPLATE SEGMENTATION:
+
+| Texture Name           | Texture Value | How to setup    |
+| ---------------------- | ------------- | --------------- |
+| Outside                | 0             | Default         |
+| Inside Brain           | 1             | Lindsey's Recipe|
+| AL (L)                 | 2             | Manual          |
+| AL (R)                 | 3             | Manual          |
+| Medial MB Calyx (L)    | 4             | Manual          |
+| Medial MB Calyx (R)    | 5             | Manual          |
+| Lateral MB Calyx (L)   | 6             | Manual          |
+| Lateral MB Calyx (R)   | 7             | Manual          |
+| MB Peduncle + Lobes (L)| 8             | Manual          |
+| MB Peduncle + Lobes (R)| 9             | Manual          |
+| Medulla (L)            | 10            | Manual          |
+| Medulla (R)            | 11            | Manual          |
+| Lobula (L)             | 12            | Manual          |
+| Lobula (R)             | 13            | Manual          |
+| Protocerebral Bridge   | 14            | Manual          |
+| Nodule (L)             | 15            | Manual          |
+| Nodule (R)             | 16            | Manual          |
+| Central Body Upper     | 17            | Manual          |
+| Central Body Lower     | 18            | Manual          |
+
+3. Use the paintbrush tool to manually segment the brain. Use the textures to keep track of the different regions. The textures are used to keep track of the different regions and are not used for segmentation. The segmentation is done using the paintbrush tool and the wand tool. Save the project and the segmentation at regular intervals.
+
+4. Once segmentation is complete, export the segmentation as a TIFF file. Sometimes the voxel information is lost in the process of exporting the segmentation. To fix this, open the segmentation in Fiji and go to Image > Properties and set the voxel size to the correct value. Then save the segmentation as a NRRD file by going to File > Save As > NRRD. The files should be saved under `segmentation_folder/segmentation`. The preferred naming convention is as follows:  <Channel Type>_<Author Initials>_<Brain ID>_<Date>_segmented. The channel type for the template construction pipeline should be `synA647`. For example, if the brain ID is `OB-1`, the date is `2024-01-01`, and the author is Rishika Mohanta, the file name should be `synA647_RM_OB-1_20240101_segmented.nrrd`. The date should be in the YYYYMMDD format. Try to keep the file names as short as possible.
